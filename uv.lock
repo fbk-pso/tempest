@@ -716,14 +716,11 @@ wheels = [
 
 [[package]]
 name = "pysmt"
-version = "0.9.7.dev492"
+version = "0.11.0.dev2141"
 source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "setuptools" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/b9/bf/67eeaf4914f9378c71b2de050a85a7ebe346792b3b9016418d0092d52158/pysmt-0.9.7.dev492.tar.gz", hash = "sha256:6e39acae3f6f420d5b4501113b967f44065eaf0a6943d3109fe0b047acf15f1a", size = 320458, upload-time = "2026-11-19T12:44:14.207Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c5/42/d2adc17bf05ac76b1fa3ad3be8e9ba511cb7549cb786dc7f1f58b198b8db/pysmt-0.11.0.dev2141.tar.gz", hash = "sha256:6646dca044f6bef7b4d2c19638544fe1c5d1571d956c969a90fe4e7aa4964127", size = 1146217, upload-time = "2026-11-30T08:48:44.657Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b0/6a/44f182a993ea2b066b628c58c1be03314f419afc70ae9a9b08e2e42e14da/pysmt-0.9.7.dev492-py2.py3-none-any.whl", hash = "sha256:8cf8fea840d2c0ebc91d695568722635f86bb67fa72247b89bb1416aff8263f9", size = 395286, upload-time = "2026-11-19T12:44:12.879Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/d6/a601bf2441476498c4d20b6d4ad316a7eeedd95152074d04bdd800d8479f/pysmt-0.11.0.dev2141-py3-none-any.whl", hash = "sha256:25322e121fece43a212dc47513a2de9ee88f377056b925f6737e6a2e8a136fb4", size = 250382, upload-time = "2026-11-30T08:48:43.123Z" },
 ]
 
 [[package]]
@@ -1032,15 +1029,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/f7/86/5185061a1fcc41d18c5dc2463969b3a3964b31d9ac67b2fb05d4c7ff7670/scipy-1.18.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:9aac6192fac56bf2ca534389d24623f07b39ff83317d58287285e7fbd622ff76", size = 37472480, upload-time = "2026-06-19T15:01:35.136Z" },
     { url = "https://files.pythonhosted.org/packages/31/8e/f04c68e39919a010d34f2ee1367fd705b0a25a02f609d755f0bfbc0a15fc/scipy-1.18.0-cp314-cp314t-win_amd64.whl", hash = "sha256:e40baea28ae7f5475c779741e2d90b1247c78531207b49c7030e698ff81cee3f", size = 37365390, upload-time = "2026-06-19T15:01:38.091Z" },
     { url = "https://files.pythonhosted.org/packages/d5/19/969dc072906c84dd0a3b05dcf57ea750936087d7873549e408b35cfc3f97/scipy-1.18.0-cp314-cp314t-win_arm64.whl", hash = "sha256:368e0a705903c466aa5f08eefb39e6b1b6b2d659e7352a31fd9e2438365be0f8", size = 25279661, upload-time = "2026-06-19T15:01:40.817Z" },
-]
-
-[[package]]
-name = "setuptools"
-version = "84.0.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz", hash = "sha256:f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73", size = 1168449, upload-time = "2026-08-08T18:27:58.365Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/95/9c/c510029fc6ef33a6275cd2c5d3cecd6613dfd6aa401d57c54f1c18852ccf/setuptools-84.0.0-py3-none-any.whl", hash = "sha256:51a52592b3b99e102b609654876bd65f19f999935166d1352678931132b0c670", size = 818216, upload-time = "2026-08-08T18:27:56.719Z" },
 ]
 
 [[package]]
