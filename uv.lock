@@ -716,11 +716,11 @@ wheels = [
 
 [[package]]
 name = "pysmt"
-version = "0.11.0.dev2141"
+version = "0.11.0.dev2159"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/c5/42/d2adc17bf05ac76b1fa3ad3be8e9ba511cb7549cb786dc7f1f58b198b8db/pysmt-0.11.0.dev2141.tar.gz", hash = "sha256:6646dca044f6bef7b4d2c19638544fe1c5d1571d956c969a90fe4e7aa4964127", size = 1146217, upload-time = "2026-11-30T08:48:44.657Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/56/ef/1edafa31a5d3e9648727eb78236017faed2dedeb8e6420356e23ea1bd82a/pysmt-0.11.0.dev2159.tar.gz", hash = "sha256:af24d3b6b7f45c43445db00c0ae40885c56b363dd132362b0a9492a20aa96f0d", size = 1154611, upload-time = "2026-12-08T10:34:33.206Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3c/d6/a601bf2441476498c4d20b6d4ad316a7eeedd95152074d04bdd800d8479f/pysmt-0.11.0.dev2141-py3-none-any.whl", hash = "sha256:25322e121fece43a212dc47513a2de9ee88f377056b925f6737e6a2e8a136fb4", size = 250382, upload-time = "2026-11-30T08:48:43.123Z" },
+    { url = "https://files.pythonhosted.org/packages/16/a3/acf4639f94fe88e5d0580d6ee7c838cb0276648d2fbfba058334d8d54153/pysmt-0.11.0.dev2159-py3-none-any.whl", hash = "sha256:d2bfdc7e2758381f2f958336ff71f888423e2eec179c8aa24cafab0b2779c4af", size = 256352, upload-time = "2026-12-08T10:34:31.545Z" },
 ]
 
 [[package]]
