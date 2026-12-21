@@ -19,7 +19,7 @@ import warnings
 from collections.abc import Callable, Iterator
 from fractions import Fraction
 from time import time
-from typing import IO, Any
+from typing import IO, Any, cast
 
 import pysmt
 import pysmt.environment
@@ -302,9 +302,11 @@ class TempestEngine(_BaseEngine, up.engines.mixins.AnytimePlannerMixin):
                                         terms.append(
                                             encoder.mgr.EqualsOrIff(
                                                 encoder.symenc.parameter(a, p, i),
-                                                encoder.mgr.Int(pv)
+                                                encoder.mgr.Int(cast(int, pv))
                                                 if p.type.is_int_type()
-                                                else encoder.mgr.Real(pv),
+                                                else encoder.mgr.Real(
+                                                    cast(Fraction, pv)
+                                                ),
                                             )
                                         )
                                 else:

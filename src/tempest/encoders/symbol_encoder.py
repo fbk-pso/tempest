@@ -110,9 +110,14 @@ class SymbolEncoder:
             ]
             self.type_constraints[i].add(self.mgr.Or(terms))
         else:
-            const = (
-                self.mgr.Int if symbol.symbol_type().is_int_type() else self.mgr.Real
-            )
+            is_int = symbol.symbol_type().is_int_type()
+
+            def const(value: int | Fraction) -> SMTFNode:
+                if is_int:
+                    assert isinstance(value, int)
+                    return self.mgr.Int(value)
+                return self.mgr.Real(value)
+
             if lb is not None:
                 self.type_constraints[i].add(self.mgr.GE(symbol, const(lb)))
             if ub is not None:

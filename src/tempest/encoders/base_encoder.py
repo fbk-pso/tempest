@@ -17,7 +17,7 @@
 
 import warnings
 from abc import ABC, abstractmethod
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from fractions import Fraction
 from functools import cache
 from itertools import chain, product
@@ -307,7 +307,9 @@ class BaseEncoder(ABC):
             smt_tp_1 = self.encode_tp(action, it.lower, w, h)
             smt_tp_2 = self.encode_tp(action, it.upper, w, h)
 
-        non_empty_interval_operand = self.mgr.GE
+        non_empty_interval_operand: Callable[[SMTFNode, SMTFNode], SMTFNode] = (
+            self.mgr.GE
+        )
         if it.is_left_open() or it.is_right_open():
             non_empty_interval_operand = self.mgr.GT
         if self._is_never_empty_interval(it):
@@ -419,8 +421,8 @@ class BaseEncoder(ABC):
                         ]
                         conj.append(self.to_smt(e.condition, i - 1))
                         trivially_false = False
-                        for z, p in enumerate(e.fluent.args):
-                            p = self.to_smt(p, i, scope=a)
+                        for z, arg in enumerate(e.fluent.args):
+                            p = self.to_smt(arg, i, scope=a)
                             va = self.to_smt(f_exp.arg(z), 0)
                             if p.is_constant() and va.is_constant():
                                 if p != va:
@@ -437,8 +439,8 @@ class BaseEncoder(ABC):
                         conj = [self.a(a, i)]
                         conj.append(self.to_smt(e.condition, i - 1, i, scope=a))
                         trivially_false = False
-                        for z, p in enumerate(e.fluent.args):
-                            p = self.to_smt(p, i, scope=a)
+                        for z, arg in enumerate(e.fluent.args):
+                            p = self.to_smt(arg, i, scope=a)
                             va = self.to_smt(f_exp.arg(z), 0, scope=a)
                             if p.is_constant() and va.is_constant():
                                 if p != va:
@@ -457,8 +459,8 @@ class BaseEncoder(ABC):
                                 self.mgr.Equals(self.t(i), self.encode_tp(a, t, w, h))
                             )
                             trivially_false = False
-                            for z, p in enumerate(e.fluent.args):
-                                p = self.to_smt(p, w, scope=a)
+                            for z, arg in enumerate(e.fluent.args):
+                                p = self.to_smt(arg, w, scope=a)
                                 va = self.to_smt(f_exp.arg(z), 0, scope=a)
                                 if p.is_constant() and va.is_constant():
                                     if p != va:
@@ -1122,6 +1124,7 @@ class BaseEncoder(ABC):
             abstract_touchers = chain(*abstract_touchers_dict.values())
 
         for b, t, _e in abstract_touchers:
+            assert self.epsilon is not None
             if isinstance(b, DurativeAction):
                 # if the action is durative, it might have started in the concrete steps and still
                 # be relevant in the abstract steps (for example it still has to end)
@@ -1279,6 +1282,7 @@ class BaseEncoder(ABC):
             max_smt_goal, min_goal = self._get_max_smt_and_minimization_goal(
                 metric, i + 1
             )
+            objs: list[MaxSMTGoal | MinimizationGoal]
             if self.secondary_objective is None:
                 objs = [max_smt_goal]
             elif self.secondary_objective == "weighted":
